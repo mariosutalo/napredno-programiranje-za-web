@@ -45,6 +45,22 @@ router.get("/order-details", async (req, res) => {
       res.render("server-error", { title: "Server error" });
       return;
     }
+    const orderStatuses = [
+      { status: "processing", active: false },
+      { status: "completed", active: false },
+      { status: "canceled", active: false },
+      { status: "pending", active: false }
+    ];
+
+    for (let index = 0; index < orderStatuses.length; index++) {
+      const orderStatus = orderStatuses[index];
+      if (orderStatus.status === orderDetailsDbResult[0].status) {
+        orderStatus.active = true;
+      } else {
+        orderStatus.active = false;
+      }
+    }
+
     const orderDetails = {
       fullName: orderDetailsDbResult[0].fullName,
       street: orderDetailsDbResult[0].street,
@@ -52,11 +68,12 @@ router.get("/order-details", async (req, res) => {
       phoneNumber: orderDetailsDbResult[0].phone,
       zipCode: orderDetailsDbResult[0].zipCode,
       paymentType: orderDetailsDbResult[0].paymentType,
-      status: orderDetailsDbResult[0].status,
+      orderStatuses: orderStatuses,
       orderDate: orderDetailsDbResult[0].orderDate,
       orderItems: [],
-      orderTotalAmount: 0
+      orderTotalAmount: 0,
     };
+
     for (let index = 0; index < orderDetailsDbResult.length; index++) {
       const orderDetailItem = orderDetailsDbResult[index];
       orderDetails.orderItems.push({
@@ -64,12 +81,13 @@ router.get("/order-details", async (req, res) => {
         name: orderDetailItem.name,
         price: orderDetailItem.price,
         quantity: orderDetailItem.quantity,
-        total: orderDetailItem.price * orderDetailItem.quantity
+        total: orderDetailItem.price * orderDetailItem.quantity,
       });
     }
     for (let index = 0; index < orderDetails.orderItems.length; index++) {
-      const orderItem = orderDetails.orderItems[index]
-      orderDetails.orderTotalAmount = orderDetails.orderTotalAmount + orderItem.total
+      const orderItem = orderDetails.orderItems[index];
+      orderDetails.orderTotalAmount =
+        orderDetails.orderTotalAmount + orderItem.total;
     }
     res.render("order-details", {
       pageName: "Order details",
