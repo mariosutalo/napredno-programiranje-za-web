@@ -49,7 +49,7 @@ router.get("/order-details", async (req, res) => {
       { status: "processing", active: false },
       { status: "completed", active: false },
       { status: "canceled", active: false },
-      { status: "pending", active: false }
+      { status: "pending", active: false },
     ];
 
     for (let index = 0; index < orderStatuses.length; index++) {
@@ -62,6 +62,7 @@ router.get("/order-details", async (req, res) => {
     }
 
     const orderDetails = {
+      id: orderId,
       fullName: orderDetailsDbResult[0].fullName,
       street: orderDetailsDbResult[0].street,
       city: orderDetailsDbResult[0].city,
@@ -96,4 +97,16 @@ router.get("/order-details", async (req, res) => {
   } else {
     res.render("server-error", { title: "Server error" });
   }
+});
+
+router.post("/", async (req, res) => {
+  const orderId = req.body.orderId;
+  const orderStatus = req.body.orderStatus;
+  const updateOrderStatusQuery = `
+    update user_order
+    set status = "${orderStatus}"
+    where id = ${orderId};
+  `;
+  const [updateOrderResult] = await dbConnection.query(updateOrderStatusQuery);
+  res.redirect("/orders");
 });

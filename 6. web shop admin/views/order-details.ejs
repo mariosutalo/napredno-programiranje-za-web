@@ -14,16 +14,22 @@
           <p>Phone Number: <%= locals.orderDetails.phoneNumber %></p>
           <p>Zip Code: <%= locals.orderDetails.zipCode %></p>
           <p>Payment type: <%= locals.orderDetails.paymentType %></p>
-          <select class="form-input" name="" id="">
-            <% for( let index = 0; index < locals.orderDetails.orderStatuses.length; index++ ) { %>
-              <% const orderStatus = locals.orderDetails.orderStatuses[index] %>
-              <% if (orderStatus.active === true) { %>
-                  <option value="<%= orderStatus.status %>" selected><%= orderStatus.status  %></option>
-              <% } else { %>
-                  <option value="<%= orderStatus.status %>"><%= orderStatus.status  %></option>
-            <% }} %>
+          <div>
+          <form action="/orders" method="post">
+            <input type="hidden" name="orderId" value="<%= locals.orderDetails.id %>">
+            <select class="form-input" name="orderStatus" id="">
+              <% for( let index = 0; index < locals.orderDetails.orderStatuses.length; index++ ) { %>
+                <% const orderStatus = locals.orderDetails.orderStatuses[index] %>
+                <% if (orderStatus.active === true) { %>
+                    <option value="<%= orderStatus.status %>" selected><%= orderStatus.status  %></option>
+                <% } else { %>
+                    <option value="<%= orderStatus.status %>"><%= orderStatus.status  %></option>
+              <% }} %>
             </select>
             <button type="submit">Update status</button>
+          </form>
+          
+          </div>
           <p>Order Date: <%= locals.orderDetails.orderDate %></p>
         </div>
       </section>
