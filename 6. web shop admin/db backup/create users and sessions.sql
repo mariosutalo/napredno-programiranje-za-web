@@ -6,7 +6,7 @@
 
 use shop;
 
-create table users (
+create table user (
   id int primary key auto_increment,
   email varchar(255) not null unique,
   full_name varchar(255) not null,
@@ -17,18 +17,15 @@ create table users (
 );
 
 create table user_session (
-  token_hash char(64) primary key,
-  user_id int not null,
-  created_at datetime not null default current_timestamp,
-  last_activity_at datetime not null default current_timestamp on update current_timestamp,
-  expires_at datetime not null,
+  uuid char(36) primary key,
+  user_id int,
   foreign key (user_id) references users (id) on delete cascade
 );
 
-insert ignore into users (email, full_name, role, password_hash)
+insert ignore into user (email, full_name, role, password_hash)
 values ('mario.sutalo@gmail.com', 'Mario Šutalo', 'admin', sha2('Admin123!', 256));
 
-insert ignore into users (email, full_name, role, password_hash)
+insert ignore into user (email, full_name, role, password_hash)
 values ('user@example.com', 'Demo User', 'user', sha2('User123!', 256));
 
 -- login query (node: crypto.createHash('sha256').update(password).digest('hex'))
