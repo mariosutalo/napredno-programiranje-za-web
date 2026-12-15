@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <% locals.pageStyles.push("/styles/pages/user-login.css") %> <%-
+  include('./shared/head.ejs') %>
+  <body>
+    <%- include('./shared/header.ejs') %>
+    <main>
+      <form action="">
+        <input type="email" name="email" id="">
+        <input type="password" name="password">
+        <button type="submit">Login</button>
+      </form>
+    </main>
+    <%- include('./shared/footer.ejs') %>
+  </body>
+</html>
