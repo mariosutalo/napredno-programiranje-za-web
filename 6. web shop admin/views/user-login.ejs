@@ -4,11 +4,22 @@
   include('./shared/head.ejs') %>
   <body>
     <%- include('./shared/header.ejs') %>
-    <main>
-      <form action="">
-        <input type="email" name="email" id="">
-        <input type="password" name="password">
-        <button type="submit">Login</button>
+    <main class="center-content-main">
+      <form action="/users" class="login-form" method="post">
+        <div class="input-div">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" class="form-input" />
+        </div>
+        <div class="input-div">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            class="form-input"
+          />
+        </div>
+        <button type="submit" class="default-btn">Login</button>
       </form>
     </main>
     <%- include('./shared/footer.ejs') %>

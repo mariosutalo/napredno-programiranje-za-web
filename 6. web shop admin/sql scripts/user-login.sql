@@ -12,3 +12,6 @@ alter table session
 add column user_id int null,
 add constraint fk_session_user_id
 foreign key (user_id) references user(id) on delete cascade;
+
+insert into user (email, full_name, role, password_hash)
+values ('mario.sutalo@gmail.com', 'Mario Šutalo', 'admin', sha2('Admin123!', 256));

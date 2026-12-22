@@ -20,7 +20,21 @@
 body {
     background-color: var(--color3);
     font-family: var(--main-font);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
+
+main {
+  flex: 1;
+}
+
+.center-content-main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 
 h1, h2, h3, h4, h5,h6, p {
     padding: 0;
@@ -34,7 +48,7 @@ h1, h2, h3, h4, h5,h6, p {
 }
 
 .default-btn {
-  padding: 15px 20px;
+  padding: 12px 18px;
   background-color: var(--primary);
   border: none;
   border-radius: 10px;
@@ -92,4 +106,16 @@ h1, h2, h3, h4, h5,h6, p {
 .colored-section {
   background-color: var(--color6);
   padding: calc(20rem / 16) 0;
+}
+
+
+.form-input {
+  padding: calc(10rem / 16) 12px;
+  border-radius: 4px;
+  border: 1px solid var(--color5);
+}
+.input-div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }

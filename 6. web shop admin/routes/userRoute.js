@@ -12,3 +12,11 @@ router.get("/", (req, res) => {
 router.get("/login", (req, res) => {
   res.render("user-login", { pageName: "Login" });
 });
+
+router.post("/", (req, res) => {
+  // to do napisati dokumentaciju za prikupljanje vrijednosti sa forme
+  const email = req.body.email
+  const password = req.body.password
+  
+  console.log("hi");
+});
